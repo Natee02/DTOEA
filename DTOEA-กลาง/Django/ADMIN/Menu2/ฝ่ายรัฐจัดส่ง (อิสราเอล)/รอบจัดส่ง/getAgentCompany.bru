@@ -1,0 +1,21 @@
+meta {
+  name: getAgentCompany
+  type: http
+  seq: 10
+}
+
+get {
+  url: http://apiserver:8090/admin/agentcompany?name=SEBA&readword=เซบา
+  body: none
+  auth: inherit
+}
+
+params:query {
+  name: SEBA
+  readword: เซบา
+}
+
+settings {
+  encodeUrl: true
+  forwardAuthorizationHeader: false
+}

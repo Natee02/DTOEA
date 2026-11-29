@@ -1,0 +1,62 @@
+meta {
+  name: addSeeker
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://apiserver:8080/admin/sendseeker/
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "msid":<round id>,
+    "ojid":125,
+    "appkey":"100234",  // Normal (recruitInfo.isnumber)
+    "ro":"RO 12/2026",  // Normal: from TIC (PHP)
+    "isagent":"WORLD MAP AGENCY",  // Normal: from TIC / Direct, Re-Entry: agentCompanyInfo.name
+    "acid":<agentCompanyInfo id>,
+    "comtype":1,
+    "comcode":"IL-001",
+    "bosscomp":"TEST ISRAEL CO., LTD.",
+    "name":"TEST ISRAEL CO., LTD.",
+    "cntid":1020,
+    "idtid":1,
+    "address":"1 Rothschild Blvd., Tel Aviv",
+    "fcitid":<Israel city id>,
+    "postcode":"6688101",
+    "tel":"031234567",
+    "fax":"-",
+    "email":"test@example.com",
+    "samebossproj":1,
+    "jid":1857,
+    "jobdesc":"agriculture",
+    "wtid":2,
+    "wage":6000,
+    "curid":2,
+    "rate":1,
+    "thrate":9.5,
+    "empyear":5,
+    "empmonth":3,
+    "empday":0,
+    "endjob":"2032-02-28T00:00:00",
+    "document_list":[{
+      "id":39,
+      "filename":"x_39.pdf",
+      "uploaddate":"2026-11-29T00:00:00"
+      },{
+      "id":84,
+      "filename":"x_84.pdf",
+      "uploaddate":"2026-11-29T00:00:00"
+      }]
+  }
+
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
